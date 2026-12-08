@@ -1039,3 +1039,22 @@ main,footer{overflow-x:clip}
   .hero-story{max-width:46rem;font-size:1.05rem}
   .hero-role-wrap{font-size:1.6rem}
 }
+
+/* ── HERO v3: stats under the photo, transparent tiles ── */
+@media(min-width:801px){
+  .hero-container{grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:auto;align-items:center}
+  .hero-right{display:flex;flex-direction:column;gap:1rem;grid-column:2;grid-row:1;align-items:stretch}
+  .hero-text{grid-column:1;grid-row:1}
+  .photo-tile{grid-column:auto;grid-row:auto;flex:0 0 auto;padding:.5rem 0}
+  .hero-stats{grid-column:auto;grid-row:auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;flex:0 0 auto}
+}
+@media(min-width:1201px){.hero-container{grid-template-columns:minmax(0,1fr) 360px}}
+.hero-text,.photo-tile,.hero-stats .stat-card{
+  background:transparent!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  box-shadow:none!important;
+}
+.hero-text,.photo-tile{border-color:transparent!important}
+.hero-stats .stat-card{border:1px solid rgba(165,180,252,.14)}
+.hero-stats .stat-card:hover{border-color:rgba(165,180,252,.4);box-shadow:none!important}
+.hero-text.glow-tile::before,.photo-tile.glow-tile::before{display:none}
