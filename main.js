@@ -40,7 +40,7 @@ if (cursor && cursorDot) {
       }
     });
 
-    document.querySelectorAll("a,button,.cert-card,.project-card,.stat-card,.interest-item,.achieve-card").forEach(el => {
+    document.querySelectorAll("a,button,.cert-card,.project-card,.stat-card,.achieve-card").forEach(el => {
       el.addEventListener("mouseenter", () => {
         cursor.style.width  = "54px";
         cursor.style.height = "54px";
@@ -55,9 +55,6 @@ if (cursor && cursorDot) {
   }
 }
 
-/* ═══════════════════════════════
-   NAV SCROLL
-═══════════════════════════════ */
 const nav = document.getElementById("nav");
 /* ═══════════════════════════════
    MOBILE MENU

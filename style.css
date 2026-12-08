@@ -24,7 +24,6 @@
    RESET
 ═══════════════════════════════════════════════ */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
 body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 ul{list-style:none}
@@ -142,107 +141,6 @@ body:not(:hover) .cursor{opacity:0}
 }
 .hero-socials a:hover { background: var(--accent); color: #fff; transform: translateY(-3px); }
 
-/* ── RIGHT column ── */
-.hero-right {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.5rem;
-}
-
-/* Profile ring */
-.profile-ring {
-  position: relative;
-  width: 230px; height: 230px;
-  border-radius: 50%;
-  padding: 4px;
-  background: linear-gradient(135deg, var(--accent), #a78bfa, var(--green));
-  flex-shrink: 0;
-}
-.profile-ring::before {
-  content: '';
-  position: absolute; inset: -8px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent), #a78bfa, var(--green));
-  opacity: .2;
-  animation: ring-pulse 2.5s ease-in-out infinite;
-  z-index: -1;
-}
-@keyframes ring-pulse {
-  0%,100% { transform: scale(1); opacity: .2; }
-  50%      { transform: scale(1.06); opacity: .07; }
-}
-.profile-photo {
-  width: 100%; height: 100%;
-  object-fit: cover; object-position: top;
-  border-radius: 50%;
-  border: 3px solid var(--bg);
-  display: block;
-}
-.profile-placeholder {
-  width: 100%; height: 100%;
-  border-radius: 50%;
-  border: 3px solid var(--bg);
-  background: var(--surface);
-  display: flex;
-  align-items: center; justify-content: center;
-  font-size: 5rem; color: var(--muted);
-}
-.ring-badge {
-  position: absolute;
-  bottom: 10px; right: -8px;
-  background: var(--accent);
-  color: #fff;
-  font-family: var(--font-mono);
-  font-size: .7rem; font-weight: 700;
-  padding: .3rem .8rem;
-  border-radius: 100px;
-  border: 2px solid var(--bg);
-  display: flex; align-items: center; gap: .35rem;
-  letter-spacing: .04em;
-  white-space: nowrap;
-}
-
-/* Stats 2×2 grid — matches width of ring */
-.hero-stats {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: .75rem;
-  width: 230px;
-}.stat-card {
-  background: rgba(17,24,39,.85);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 1rem .9rem;
-  text-align: center;
-  backdrop-filter: blur(12px);
-  transition: border-color var(--trans), transform var(--trans);
-}
-.stat-card:hover { border-color: var(--accent); transform: translateY(-3px); }
-.stat-num {
-  font-family: var(--font-head);
-  font-size: 1.65rem; font-weight: 700;
-  color: var(--accent2);
-  line-height: 1; margin-bottom: .2rem;
-}
-.stat-label {
-  font-size: .65rem; color: var(--muted);
-  text-transform: uppercase; letter-spacing: .06em;
-  line-height: 1.35;
-}
-
-/* Scroll hint */
-.scroll-hint {
-  position: absolute; bottom: 2rem; left: 50%;
-  transform: translateX(-50%);
-  display: flex; flex-direction: column; align-items: center; gap: .6rem;
-  z-index: 2;
-  animation: float 2.5s ease-in-out infinite;
-}
-.scroll-hint span { font-size: .68rem; letter-spacing: .12em; color: var(--muted); text-transform: uppercase; }
-.scroll-line { width: 1px; height: 46px; background: linear-gradient(to bottom, var(--accent), transparent); }
-@keyframes float { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(7px)} }
-
 /* ═══════════════════════════════════════════════
    BUTTONS
 ═══════════════════════════════════════════════ */
@@ -283,14 +181,6 @@ body:not(:hover) .cursor{opacity:0}
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
 .about-intro{font-size:1.1rem;font-weight:500;color:#fff;margin-bottom:1.2rem;line-height:1.65}
 .about-body{color:var(--muted);margin-bottom:1rem;font-size:.93rem}
-.about-badges{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.8rem}
-.badge{display:inline-flex;align-items:center;gap:.45rem;padding:.38rem .9rem;background:var(--surface);border:1px solid var(--border);border-radius:100px;font-size:.76rem;font-weight:500;color:var(--accent2);transition:border-color var(--trans),background var(--trans)}
-.badge:hover{border-color:var(--accent);background:rgba(99,102,241,.12)}
-.interests-title{font-family:var(--font-head);font-size:1.05rem;font-weight:600;color:#fff;margin-bottom:1.4rem}
-.interest-list{display:flex;flex-direction:column;gap:.65rem}
-.interest-item{display:flex;align-items:center;gap:1rem;padding:.8rem 1rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);font-size:.86rem;color:var(--muted);transition:border-color var(--trans),transform var(--trans),color var(--trans)}
-.interest-item:hover{transform:translateX(4px);color:var(--text)}
-.interest-icon{width:34px;height:34px;flex-shrink:0;border-radius:8px;background:rgba(99,102,241,.12);background:color-mix(in srgb,var(--ic) 15%,transparent);color:var(--ic);display:flex;align-items:center;justify-content:center;font-size:.85rem}
 
 /* ═══════════════════════════════════════════════
    SKILLS
@@ -329,7 +219,6 @@ body:not(:hover) .cursor{opacity:0}
 .tl-list li strong{color:var(--text)}
 
 /* Achievements */
-.achievements-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
 .achieve-card{display:flex;align-items:flex-start;gap:.9rem;padding:1rem 1.1rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);transition:border-color var(--trans),transform var(--trans)}
 .achieve-card:hover{border-color:var(--accent);transform:translateY(-2px)}
 .achieve-card strong{font-size:.85rem;color:var(--text);display:block;margin-bottom:.15rem}
@@ -426,28 +315,6 @@ footer strong{color:var(--text)}
 
 
 
-/* ═══════════════════════════════════════════════
-   OPEN TO WORK BADGE (Hero)
-═══════════════════════════════════════════════ */
-.open-badge {
-  display: inline-flex; align-items: center; gap: .55rem;
-  padding: .42rem 1rem;
-  background: rgba(16,185,129,.1);
-  border: 1px solid rgba(16,185,129,.35);
-  border-radius: 100px;
-  font-family: var(--font-mono);
-  font-size: .75rem;
-  color: var(--green);
-  margin-bottom: 1.2rem;
-  letter-spacing: .04em;
-}
-.open-dot {
-  width: 8px; height: 8px;
-  background: var(--green);
-  border-radius: 50%;
-  flex-shrink: 0;
-  animation: pulse-green 1.8s ease-in-out infinite;
-}
 @keyframes pulse-green {
   0%,100% { box-shadow: 0 0 0 0 rgba(16,185,129,.6); }
   50%      { box-shadow: 0 0 0 6px rgba(16,185,129,0); }
@@ -701,6 +568,7 @@ footer strong{color:var(--text)}
   border: 2px solid var(--bg);
   display: flex; align-items: center; gap: .35rem;
   letter-spacing: .04em;
+  white-space: nowrap;
 }
 
 /* Hero stats row (below photo) */
