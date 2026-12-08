@@ -725,16 +725,19 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
 .hero-container{max-width:1180px;padding:6.5rem 4vw 3.5rem;grid-template-columns:1fr 300px;gap:1.25rem;align-items:stretch;align-content:center}
 .hero-text{padding:2.6rem 2.8rem;justify-content:center}
 .hero-right{gap:1.25rem;align-items:stretch}
-.photo-tile{display:flex;align-items:center;justify-content:center;padding:2rem 1rem}
-.hero-stats{width:auto;gap:1.25rem}
-.stat-card{padding:1.1rem .9rem}
+.photo-tile{display:flex;align-items:center;justify-content:center;padding:2rem 1rem;flex:1.3 1 auto}
+.hero-stats{width:auto;gap:1.25rem;flex:1 1 auto;grid-auto-rows:1fr}
+.stat-card{padding:1.1rem .9rem;display:flex;flex-direction:column;align-items:center;justify-content:center}
 
 /* ABOUT */
 .about-grid{grid-template-columns:repeat(12,1fr);gap:1.25rem;align-items:stretch}
-.about-bio{grid-column:1/8;grid-row:span 2;padding:2rem}
+.about-bio{grid-column:1/8;padding:2rem}
 .about-right{display:contents}
 .value-card{grid-column:8/13;border-radius:var(--tile-radius);padding:1.7rem}
-.workstyle-card{grid-column:8/13;border-radius:var(--tile-radius);padding:1.5rem 1.7rem}
+.workstyle-card{grid-column:1/-1;border-radius:var(--tile-radius);padding:1.3rem 1.7rem;display:flex;align-items:center;gap:1.2rem 1.6rem;flex-wrap:wrap}
+.workstyle-card .ws-title{margin:0}
+.competency-grid{grid-column:1/-1;margin-top:0;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem;padding:1.3rem;background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--tile-radius);box-shadow:var(--tile-shadow)}
+.comp-item{background:rgba(255,255,255,.03)}
 .thinking,.journey{margin-top:1.25rem;padding:2rem;border-radius:var(--tile-radius)}
 .impact-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;margin-top:1.25rem;padding:0;background:none;border:none;border-radius:0}
 .impact-item{padding:1.6rem 1.3rem;min-width:0;align-items:flex-start;text-align:left}
@@ -880,7 +883,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 /* ── bento: tablet / mobile resets (must come last) ── */
 @media(max-width:1024px){
   .about-grid{grid-template-columns:1fr}
-  .about-bio,.value-card,.workstyle-card{grid-column:1/-1;grid-row:auto}
+  .about-bio,.value-card,.workstyle-card,.competency-grid{grid-column:1/-1;grid-row:auto}
   .projects-grid{grid-template-columns:1fr}
   .projects-grid>.project-card:nth-child(n){grid-column:1/-1}
   .skills-grid{grid-template-columns:1fr 1fr}
@@ -910,7 +913,8 @@ main,footer{overflow-x:clip}
   .skills-grid,.impact-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
   .about-bio,.value-card,.workstyle-card,.resume-col,.contact-info,.contact-form-wrap,.project-card{min-width:0}
 }
-@media(max-width:800px){.skills-grid,.hero-container{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:800px){.hero-container{grid-template-columns:minmax(0,1fr)}.skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.skills-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.impact-strip{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:430px){
   .achievements-grid,.competency-grid,.project-highlights{grid-template-columns:minmax(0,1fr)}
@@ -925,3 +929,23 @@ main,footer{overflow-x:clip}
 @media(min-width:431px) and (max-width:800px){
   .competency-grid{grid-template-columns:1fr 1fr}
 }
+
+@media(min-width:801px) and (max-width:1024px){.competency-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:800px){.competency-grid{padding:1rem}.workstyle-card{padding:1.2rem 1.3rem}}
+@media(max-width:560px){
+  .section{padding:3.5rem 0}
+  .section-header{margin-bottom:2rem}
+  .hero-container{padding-bottom:2rem}
+}
+
+/* ── fill tiles evenly: no dead space inside boxes ── */
+.value-card{display:flex;flex-direction:column}
+.value-card .vc-list{flex:1;justify-content:space-between}
+.contact-info{display:flex;flex-direction:column}
+.contact-info .contact-items{flex:1;justify-content:space-evenly;margin-bottom:1.5rem}
+.contact-info .contact-socials{margin-top:auto}
+
+.resume-col:nth-child(2){display:flex;flex-direction:column;justify-content:space-between;gap:2.8rem}
+.rc-group>.mt-section{margin-top:0}
+.resume-col:nth-child(2) .timeline-item{margin-bottom:0}
+.resume-grid{align-items:stretch}
