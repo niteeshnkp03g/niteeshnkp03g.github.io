@@ -397,3 +397,35 @@ if (contactForm) {
     }
   });
 }
+
+/* ── MOTION: scroll progress bar, tile spotlight, title underlines ── */
+(function () {
+  const bar = document.createElement("div");
+  bar.id = "scrollBar";
+  document.body.appendChild(bar);
+  let ticking = false;
+  const update = () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = "scaleX(" + (h > 0 ? Math.min(window.scrollY / h, 1) : 0) + ")";
+    ticking = false;
+  };
+  window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+
+  const titles = document.querySelectorAll(".section-title");
+  if (hasIntersectionObserver) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.6 });
+    titles.forEach(t => io.observe(t));
+  } else titles.forEach(t => t.classList.add("in"));
+
+  if (window.matchMedia && window.matchMedia("(hover: hover)").matches && !reduceMotion) {
+    document.querySelectorAll(".hero-text,.photo-tile,.about-bio,.value-card,.workstyle-card,.thinking,.journey,.project-card,.contact-info,.contact-form-wrap,.timeline-card,.cert-card,.achieve-card,.skill-bar,.impact-item,.summary-card").forEach(el => {
+      el.classList.add("glow-tile");
+      el.addEventListener("mousemove", e => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty("--mx", (e.clientX - r.left) + "px");
+        el.style.setProperty("--my", (e.clientY - r.top) + "px");
+      });
+    });
+  }
+})();
