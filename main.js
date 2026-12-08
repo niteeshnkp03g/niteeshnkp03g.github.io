@@ -86,7 +86,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
     const t = document.querySelector(a.getAttribute("href"));
     if (!t) return;
     e.preventDefault();
-    t.scrollIntoView({ behavior: "smooth", block: "start" });
+    t.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
   });
 });
 
@@ -394,7 +394,7 @@ if (contactForm) {
     } catch (err) {
       const body = `From: ${name} (${email})\n\n${message}`;
       window.location.href = `mailto:niteeshnkp03@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      show("success", "Opening your mail app…");
+      show("error", "Couldn't send the form from here, opening your mail app instead…");
     } finally {
       if (btn) btn.disabled = false;
     }
