@@ -9,7 +9,7 @@
   <meta property="og:title" content="Niteesh Kumar Patel — Site Reliability Engineer">
   <meta property="og:description" content="SRE with 5+ years across observability, incident management and cloud operations. AWS · GCP · New Relic · Prometheus · Grafana.">
   <meta property="og:url" content="https://niteeshkumarpatel.netlify.app">
-  <meta property="og:image" content="https://niteeshkumarpatel.netlify.app/me.png">
+  <meta property="og:image" content="https://niteeshkumarpatel.netlify.app/me.jpg">
   <link rel="canonical" href="https://niteeshkumarpatel.netlify.app/">
   <meta name="theme-color" content="#080c18">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080c18'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='28' font-weight='700' text-anchor='middle' fill='%23a5b4fc'%3ENKP%3C/text%3E%3C/svg%3E">
@@ -20,7 +20,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="preload" as="image" href="me.jpg" fetchpriority="high">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"></noscript>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -101,7 +103,7 @@
     <!-- RIGHT: Photo + Stats -->
     <div class="hero-right reveal-up" style="--d:0.2s">
       <div class="photo-tile"><div class="profile-ring">
-        <img src="me.png" alt="Niteesh Kumar Patel" fetchpriority="high" decoding="async"
+        <img src="me.jpg" alt="Niteesh Kumar Patel" width="358" height="329" fetchpriority="high" decoding="async"
              class="profile-photo"
              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
         <div class="profile-placeholder" style="display:none">
@@ -1016,5 +1018,6 @@
 </footer>
 
 <script src="main.js" defer></script>
+<button id="toTop" class="to-top" aria-label="Back to top" type="button"><i class="fa fa-arrow-up"></i></button>
 </body>
 </html>

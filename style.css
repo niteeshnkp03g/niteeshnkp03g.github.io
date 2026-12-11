@@ -1058,3 +1058,38 @@ main,footer{overflow-x:clip}
 .hero-stats .stat-card{border:1px solid rgba(165,180,252,.14)}
 .hero-stats .stat-card:hover{border-color:rgba(165,180,252,.4);box-shadow:none!important}
 .hero-text.glow-tile::before,.photo-tile.glow-tile::before{display:none}
+
+/* ═══════════ OPTIMIZE + IMPRESS ═══════════ */
+/* skip rendering work for off-screen sections */
+#skills,#resume,#projects,#contact{content-visibility:auto;contain-intrinsic-size:auto 1200px}
+/* ambient floating orbs behind everything */
+body::after{content:'';position:fixed;inset:-20%;z-index:-1;pointer-events:none;
+  background:radial-gradient(40vmax 40vmax at 15% 20%,rgba(99,102,241,.14),transparent 60%),
+             radial-gradient(35vmax 35vmax at 85% 70%,rgba(16,185,129,.09),transparent 60%);
+  animation:orbs 22s ease-in-out infinite alternate}
+@keyframes orbs{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(3%,-4%,0) scale(1.08)}}
+/* photo tilt (set from JS) */
+.profile-ring{transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out;will-change:transform}
+/* back to top */
+.to-top{position:fixed;right:1.2rem;bottom:1.2rem;width:46px;height:46px;border-radius:50%;border:1px solid rgba(165,180,252,.35);background:rgba(13,18,37,.8);color:#c7d2fe;cursor:pointer;display:grid;place-items:center;z-index:950;opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .3s,transform .3s,background .2s;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.to-top.show{opacity:1;pointer-events:auto;transform:none}
+.to-top:hover{background:var(--accent);color:#fff}
+/* nicer text selection + focus */
+::selection{background:rgba(99,102,241,.45);color:#fff}
+:focus-visible{outline:2px solid #a5b4fc;outline-offset:3px}
+/* readable touch targets on phones */
+@media(max-width:800px){.hero-socials a,.btn-primary,.btn-ghost{min-height:44px}.hero-socials a{min-width:44px}}
+/* very small phones */
+@media(max-width:360px){
+  .hero-name{font-size:2.3rem}
+  .hero-cta{gap:.6rem}.hero-cta a{flex:1 1 100%;justify-content:center}
+  .section-title{font-size:1.7rem}
+}
+/* landscape phones: no giant empty hero */
+@media(max-height:500px) and (orientation:landscape){
+  #hero{min-height:auto}.hero-container{padding-top:5rem;padding-bottom:2rem}
+}
+/* ultra-wide */
+@media(min-width:2200px){html{font-size:112.5%}}
+@media(prefers-reduced-motion:reduce){body::after{animation:none}.profile-ring{transform:none!important}}
+@keyframes float-y{0%,100%{translate:0 0}50%{translate:0 -10px}}

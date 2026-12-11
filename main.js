@@ -429,3 +429,21 @@ if (contactForm) {
     });
   }
 })();
+
+/* ── back to top + photo tilt ── */
+(function () {
+  const btn = document.getElementById("toTop");
+  if (btn) {
+    window.addEventListener("scroll", () => btn.classList.toggle("show", window.scrollY > 700), { passive: true });
+    btn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }));
+  }
+  const tile = document.querySelector(".photo-tile"), ring = document.querySelector(".profile-ring");
+  if (tile && ring && !reduceMotion && window.matchMedia("(hover: hover)").matches) {
+    tile.addEventListener("mousemove", e => {
+      const r = tile.getBoundingClientRect();
+      ring.style.setProperty("--ry", (((e.clientX - r.left) / r.width - 0.5) * 18).toFixed(1) + "deg");
+      ring.style.setProperty("--rx", ((0.5 - (e.clientY - r.top) / r.height) * 18).toFixed(1) + "deg");
+    });
+    tile.addEventListener("mouseleave", () => { ring.style.setProperty("--rx", "0deg"); ring.style.setProperty("--ry", "0deg"); });
+  }
+})();
