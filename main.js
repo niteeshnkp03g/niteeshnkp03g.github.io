@@ -145,3 +145,19 @@ if (contactForm) {
     }
   });
 }
+
+/* ── theme toggle: light by default, dark on request, remembered ── */
+const themeToggle = document.getElementById("themeToggle");
+const themeColor = document.querySelector('meta[name="theme-color"]');
+function applyTheme(t) {
+  const dark = t === "dark";
+  if (dark) document.documentElement.dataset.theme = "dark"; else delete document.documentElement.dataset.theme;
+  if (themeToggle) themeToggle.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+  if (themeColor) themeColor.setAttribute("content", dark ? "#0b0d14" : "#f6f7f9");
+}
+applyTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+if (themeToggle) themeToggle.addEventListener("click", () => {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  applyTheme(next);
+  try { localStorage.setItem("theme", next); } catch (e) {}
+});
