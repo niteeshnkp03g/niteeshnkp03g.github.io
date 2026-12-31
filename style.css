@@ -240,9 +240,15 @@ a:focus-visible, button:focus-visible {
   display: flex; justify-content: space-between; gap: 16px;
   padding: 8px 0 24px; font: 400 12px/16px var(--mono); color: var(--text-3);
 }
-.hero-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); padding-top: 24px; }
-.stat-card + .stat-card { border-left: 1px solid var(--line); padding-left: 16px; }
+/* Bento: numbers are the one place tiles of different sizes earn their keep. */
+.hero-stats { display: grid; grid-template-columns: 1.15fr 1fr 1fr; grid-auto-rows: minmax(88px, auto); gap: 12px; }
+.stat-card { display: flex; flex-direction: column; justify-content: flex-end; padding: 16px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); }
+.stat-card:nth-child(2) { grid-column: 1; grid-row: 1 / span 2; padding: 20px; }
+.stat-card:nth-child(1) { grid-column: 2; grid-row: 1; }
+.stat-card:nth-child(3) { grid-column: 3; grid-row: 1; }
+.stat-card:nth-child(4) { grid-column: 2 / span 2; grid-row: 2; }
 .stat-num { font-size: 28px; line-height: 1; font-weight: 500; font-variant-numeric: tabular-nums; margin-bottom: 8px; }
+.stat-card:nth-child(2) .stat-num { font-size: 44px; }
 .stat-label { font-size: 13px; line-height: 18px; color: var(--text-2); }
 
 /* ═══════════════════════════════════════════════
@@ -258,7 +264,7 @@ a:focus-visible, button:focus-visible {
 
 /* Shared surfaces */
 .value-card, .workstyle-card, .summary-card, .timeline-card, .cert-card, .achieve-card,
-.competency-grid, .journey, .impact-strip, .learning-section, .project-card {
+.competency-grid, .journey, .learning-section, .project-card {
   background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg);
 }
 /* Shared icon box */
@@ -323,12 +329,18 @@ a:focus-visible, button:focus-visible {
 .j-date { font: 400 12px/16px var(--mono); color: var(--text-3); }
 .j-step p { margin-top: 8px; font-size: 14px; line-height: 20px; color: var(--text-2); }
 
-.impact-strip { margin-top: 64px; padding: 24px; display: grid; grid-template-columns: 1fr 1px 1fr 1px 1fr 1px 1fr; gap: 0 24px; }
+/* Bento: the lead number gets the tall tile, the rest fill around it. */
+.impact-strip { margin-top: 64px; display: grid; grid-template-columns: 1.2fr 1fr 1fr; grid-auto-rows: minmax(104px, auto); gap: 12px; }
 .section-header + .impact-strip { margin-top: 0; }
-.impact-item { display: flex; flex-direction: column; gap: 8px; }
+.impact-item { display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; padding: 20px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); }
+.impact-item:nth-child(1) { grid-column: 1; grid-row: 1 / span 2; }
+.impact-item:nth-child(3) { grid-column: 2; grid-row: 1; }
+.impact-item:nth-child(5) { grid-column: 3; grid-row: 1; }
+.impact-item:nth-child(7) { grid-column: 2 / span 2; grid-row: 2; }
 .impact-num { font-size: 32px; line-height: 1; font-weight: 500; font-variant-numeric: tabular-nums; }
+.impact-item:nth-child(1) .impact-num { font-size: 48px; }
 .impact-label { font-size: 13px; line-height: 18px; color: var(--text-2); }
-.impact-div { background: var(--line); }
+.impact-div { display: none; }
 
 /* ═══════════════════════════════════════════════
    SKILLS
@@ -522,8 +534,11 @@ footer strong { color: var(--text-2); }
   .hero-container { grid-template-columns: minmax(0, 1fr); gap: 48px; }
   .about-grid, .resume-grid, .contact-grid, .projects-grid { grid-template-columns: minmax(0, 1fr); }
   .journey-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .impact-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-  .impact-div { display: none; }
+  .impact-strip, .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .impact-item:nth-child(n), .stat-card:nth-child(n) { grid-column: auto; grid-row: auto; }
+  .impact-item:nth-child(1), .stat-card:nth-child(2) { grid-column: 1 / -1; }
+  .stat-card:nth-child(2) { order: -1; }
+  .impact-item:nth-child(7), .stat-card:nth-child(4) { grid-column: 1 / -1; }
 }
 
 @media (min-width: 901px) {
@@ -548,10 +563,8 @@ footer strong { color: var(--text-2); }
 @media (max-width: 560px) {
   .hero-name { letter-spacing: -.02em; }
   .hero-story { font-size: 16px; line-height: 24px; }
-  .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 0; }
-  .stat-card:nth-child(odd) { border-left: 0; padding-left: 0; }
-  .journey-steps, .impact-strip, .achievements-grid, .project-highlights { grid-template-columns: minmax(0, 1fr); }
-  .value-card, .workstyle-card, .summary-card, .journey, .impact-strip, .learning-section, .project-card, .competency-grid { padding: 20px; }
+  .journey-steps, .achievements-grid, .project-highlights { grid-template-columns: minmax(0, 1fr); }
+  .value-card, .workstyle-card, .summary-card, .journey, .learning-section, .project-card, .competency-grid { padding: 20px; }
   .timeline-card { padding: 16px 20px; }
 }
 
