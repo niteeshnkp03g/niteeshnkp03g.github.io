@@ -11,25 +11,22 @@
   <meta property="og:url" content="https://niteeshkumarpatel.netlify.app">
   <meta property="og:image" content="https://niteeshkumarpatel.netlify.app/me.jpg">
   <link rel="canonical" href="https://niteeshkumarpatel.netlify.app/">
-  <meta name="theme-color" content="#080c18">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080c18'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='28' font-weight='700' text-anchor='middle' fill='%23a5b4fc'%3ENKP%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0d14'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='28' font-weight='700' text-anchor='middle' fill='%23f2b24d'%3ENKP%3C/text%3E%3C/svg%3E">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Niteesh Kumar Patel","jobTitle":"Site Reliability Engineer","worksFor":{"@type":"Organization","name":"Kissht"},"url":"https://niteeshkumarpatel.netlify.app","email":"mailto:niteeshnkp03@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Noida","addressRegion":"Uttar Pradesh","addressCountry":"IN"},"sameAs":["https://www.linkedin.com/in/niteeshkpatel","https://github.com/niteeshnkp03g"],"knowsAbout":["Site Reliability Engineering","Observability","New Relic","Prometheus","Grafana","AWS","GCP","Incident Management"]}
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="me.jpg" fetchpriority="high">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"></noscript>
+  <script>document.documentElement.classList.add("js")</script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip-link" href="#about">Skip to content</a>
-
-<div class="cursor" id="cursor"></div>
-<div class="cursor-dot" id="cursorDot"></div>
 
 <!-- ── NAV ── -->
 <nav id="nav">
@@ -61,75 +58,58 @@
 <main>
 <!-- ══════════════════════════════════════════ HERO ══════════════════════════════════════════ -->
 <section id="hero">
-  <canvas id="heroCanvas"></canvas>
-
   <div class="hero-container">
 
-    <!-- LEFT: Text -->
+    <!-- LEFT: text -->
     <div class="hero-text">
       <p class="hero-eyebrow reveal-up" style="--d:0s">
-        <span class="terminal-prompt">$</span> whoami
+        <img class="avatar" src="me.jpg" alt="Niteesh Kumar Patel" width="48" height="48" decoding="async">
+        <span><span class="terminal-prompt">$</span> whoami</span>
       </p>
-      <h1 class="hero-name reveal-up" style="--d:0.08s">
-        Niteesh<br><span class="name-accent">Kumar Patel</span>
-      </h1>
-      <div class="hero-role-wrap reveal-up" style="--d:0.16s">
-        <span class="role-static">I am a </span>
-        <span class="role-typed" id="typedRole"></span>
-        <span class="cursor-blink">|</span>
-      </div>
-      <p class="hero-focus reveal-up" style="--d:0.22s">
-        Observability &nbsp;·&nbsp; Incident Management &nbsp;·&nbsp; Cloud Operations
-      </p>
-      <p class="hero-story reveal-up" style="--d:0.26s">
+      <h1 class="hero-name reveal-up" style="--d:0.04s">Niteesh<br>Kumar Patel</h1>
+      <p class="hero-role reveal-up" style="--d:0.08s">Site Reliability Engineer</p>
+      <p class="hero-focus reveal-up" style="--d:0.1s">Observability · Incident management · Cloud operations</p>
+      <p class="hero-story reveal-up" style="--d:0.12s">
         From watching dashboards as an intern in 2021 to building the alerts that now watch 150+ services.
       </p>
-      <p class="open-pill reveal-up" style="--d:0.28s"><span class="pulse"></span> Open to SRE, Cloud Support &amp; Product Support Engineer roles</p>
-      <div class="hero-cta reveal-up" style="--d:0.3s">
+      <p class="open-pill reveal-up" style="--d:0.14s"><span class="status-dot"></span> Open to SRE, Cloud Support &amp; Product Support Engineer roles</p>
+      <div class="hero-cta reveal-up" style="--d:0.16s">
         <a href="Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-primary">
-          <i class="fa fa-download"></i> Download Resume
+          <i class="fa fa-download"></i> Download resume
         </a>
-        <a href="#contact" class="btn-ghost">
-          <i class="fa fa-paper-plane"></i> Hire Me
-        </a>
+        <a href="#contact" class="btn-ghost">Hire me</a>
       </div>
-      <div class="hero-socials reveal-up" style="--d:0.38s">
+      <div class="hero-socials reveal-up" style="--d:0.18s">
         <a href="https://www.linkedin.com/in/niteeshkpatel" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
         <a href="https://github.com/niteeshnkp03g" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
         <a href="https://www.instagram.com/niteesh.kumarpatel/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
       </div>
     </div>
 
-    <!-- RIGHT: Photo + Stats -->
-    <div class="hero-right reveal-up" style="--d:0.2s">
-      <div class="photo-tile"><div class="profile-ring">
-        <img src="me.jpg" alt="Niteesh Kumar Patel" width="358" height="329" fetchpriority="high" decoding="async"
-             class="profile-photo"
-             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <div class="profile-placeholder" style="display:none">
-          <i class="fa fa-user"></i>
-        </div>
-        <div class="ring-badge"><i class="fa fa-shield-alt"></i> SRE</div>
-      </div></div>
+    <!-- RIGHT: Hairline server rack + numbers -->
+    <div class="hero-right reveal-up" style="--d:0.1s">
+      <div class="hero-figure" id="heroFigure"></div>
+      <p class="figure-caption" aria-hidden="true"><span>Server rack · move over it</span><span id="figureRead">rest</span></p>
       <div class="hero-stats">
         <div class="stat-card">
-          <div class="stat-num" data-target="5" data-suffix="+">0</div>
-          <div class="stat-label">Years Exp.</div>
+          <div class="stat-num">5+</div>
+          <div class="stat-label">Years of experience</div>
         </div>
         <div class="stat-card">
-          <div class="stat-num" data-target="30" data-suffix="K+">0</div>
-          <div class="stat-label">Servers Supported</div>
+          <div class="stat-num">30K+</div>
+          <div class="stat-label">Servers supported</div>
         </div>
         <div class="stat-card">
-          <div class="stat-num" data-target="99" data-suffix=".9%">0</div>
+          <div class="stat-num">99.9%</div>
           <div class="stat-label">Uptime SLA</div>
         </div>
         <div class="stat-card">
-          <div class="stat-num" data-target="60" data-suffix="%">0</div>
-          <div class="stat-label">MTTD Down</div>
+          <div class="stat-num">60%</div>
+          <div class="stat-label">Faster detection (MTTD)</div>
         </div>
       </div>
     </div>
+
   </div>
 </section>
 
@@ -138,7 +118,7 @@
   <div class="container">
     <div class="section-header">
       <span class="section-tag">01 — About</span>
-      <h2 class="section-title">Who I Am</h2>
+      <h2 class="section-title">Who I am</h2>
     </div>
 
     <div class="about-grid">
@@ -146,11 +126,11 @@
       <div class="about-bio reveal-left">
 
         <div class="target-roles">
-          <span class="role-pill pill-sre"><i class="fa fa-shield-alt"></i> SRE</span>
-          <span class="role-pill pill-devops"><i class="fa fa-code-branch"></i> DevOps Engineer</span>
-          <span class="role-pill pill-support"><i class="fa fa-headset"></i> Product Support Engineer</span>
-          <span class="role-pill pill-cloud"><i class="fa fa-cloud"></i> Cloud Engineer</span>
-          <span class="role-pill pill-cloud"><i class="fa fa-life-ring"></i> Cloud Support Engineer</span>
+          <span class="role-pill"><i class="fa fa-shield-alt"></i> SRE</span>
+          <span class="role-pill"><i class="fa fa-code-branch"></i> DevOps Engineer</span>
+          <span class="role-pill"><i class="fa fa-headset"></i> Product Support Engineer</span>
+          <span class="role-pill"><i class="fa fa-cloud"></i> Cloud Engineer</span>
+          <span class="role-pill"><i class="fa fa-life-ring"></i> Cloud Support Engineer</span>
         </div>
 
         <p class="about-intro">
@@ -168,33 +148,33 @@
       <div class="about-right">
 
         <div class="value-card reveal-up">
-          <h3 class="vc-title"><i class="fa fa-bullseye"></i> What I Bring to Your Team</h3>
+          <h3 class="vc-title"><i class="fa fa-bullseye"></i> What I bring to your team</h3>
           <div class="vc-list">
             <div class="vc-item">
-              <div class="vc-icon" style="--ic:#6366f1"><i class="fa fa-eye"></i></div>
+              <div class="vc-icon"><i class="fa fa-eye"></i></div>
               <div>
-                <strong>Observability First</strong>
+                <strong>Observability first</strong>
                 <p>I instrument, alert, and visualise before problems become outages — not after.</p>
               </div>
             </div>
             <div class="vc-item">
-              <div class="vc-icon" style="--ic:#10b981"><i class="fa fa-robot"></i></div>
+              <div class="vc-icon"><i class="fa fa-robot"></i></div>
               <div>
-                <strong>Automate Every Repeat</strong>
+                <strong>Automate every repeat</strong>
                 <p>Every recurring incident becomes a script. 70% effort savings at Kissht proves it.</p>
               </div>
             </div>
             <div class="vc-item">
-              <div class="vc-icon" style="--ic:#f59e0b"><i class="fa fa-bolt"></i></div>
+              <div class="vc-icon"><i class="fa fa-bolt"></i></div>
               <div>
-                <strong>Fast RCA Under Pressure</strong>
+                <strong>Fast RCA under pressure</strong>
                 <p>Trained on 250+ monthly incidents — I find root causes, not just symptoms.</p>
               </div>
             </div>
             <div class="vc-item">
-              <div class="vc-icon" style="--ic:#ef4444"><i class="fa fa-users"></i></div>
+              <div class="vc-icon"><i class="fa fa-users"></i></div>
               <div>
-                <strong>Bridge Dev &amp; Ops</strong>
+                <strong>Bridge dev &amp; ops</strong>
                 <p>I sit between engineering and operations — turning outages into permanent preventions.</p>
               </div>
             </div>
@@ -202,7 +182,7 @@
         </div>
 
         <div class="workstyle-card reveal-up" style="--d:0.08s">
-          <h3 class="ws-title">Working Style</h3>
+          <h3 class="ws-title">Working style</h3>
           <div class="ws-tags">
             <span>On-call ready</span>
             <span>Documentation driven</span>
@@ -239,14 +219,14 @@
 
     <!-- How I think -->
     <div class="thinking reveal-up" style="--d:0s">
-      <h3 class="journey-title">How I Think About Reliability</h3>
+      <h3 class="journey-title">How I think about reliability</h3>
       <p class="think-sub">The job is the same as a smoke alarm: ring early, find the room, put it out, then fire-proof the house.</p>
       <img class="thinking-img" src="images/reliability-thinking.svg" alt="Reliability works like a smoke alarm: it rings early (detect), you find the room (triage), put the fire out (resolve) and fire-proof the house (prevent)" loading="lazy" width="960" height="228">
     </div>
 
     <!-- My journey + conversation starters -->
     <div class="journey reveal-up" style="--d:0s">
-      <h3 class="journey-title">My Journey</h3>
+      <h3 class="journey-title">My journey</h3>
       <ol class="journey-steps">
         <li class="j-step">
           <span class="j-date">2016 – 2020</span>
@@ -297,7 +277,7 @@
   <div class="container">
     <div class="section-header">
       <span class="section-tag">02 — Skills</span>
-      <h2 class="section-title">Technical Toolkit</h2>
+      <h2 class="section-title">Technical toolkit</h2>
       <p class="section-sub">Skills I use daily in production. Advanced = I own it day to day, Proficient = regular production use, Working = hands-on and still growing. Terraform &amp; Ansible are listed separately — I'm exploring them but don't yet have hands-on production experience.</p>
     </div>
 
@@ -323,7 +303,7 @@
     <div class="skills-categories reveal-up" style="--d:0.05s">
       <button class="skill-cat-btn active" data-cat="all">All</button>
       <button class="skill-cat-btn" data-cat="observability">Observability</button>
-      <button class="skill-cat-btn" data-cat="cloud">Cloud &amp; Infra</button>
+      <button class="skill-cat-btn" data-cat="cloud">Cloud &amp; infra</button>
       <button class="skill-cat-btn" data-cat="devops">DevOps &amp; CI/CD</button>
       <button class="skill-cat-btn" data-cat="dev">Scripting &amp; DB</button>
     </div>
@@ -331,7 +311,7 @@
     <div class="skills-grid">
 
       <!-- ── OBSERVABILITY (core strength — listed first) ── -->
-      <div class="skill-bar reveal-up" style="--d:0s" data-cat="observability">
+      <div class="skill-bar reveal-up" style="--d:0s" data-cat="observability" data-level="advanced">
         <div class="skill-meta">
           <span class="skill-name">New Relic APM &amp; NRQL Alerting</span>
           <span class="skill-pct">Advanced</span>
@@ -339,7 +319,7 @@
         <div class="skill-track"><div class="skill-fill" data-w="82"></div></div>
       </div>
 
-      <div class="skill-bar reveal-up" style="--d:0.04s" data-cat="observability">
+      <div class="skill-bar reveal-up" style="--d:0.04s" data-cat="observability" data-level="proficient">
         <div class="skill-meta">
           <span class="skill-name">Prometheus &amp; Grafana</span>
           <span class="skill-pct">Proficient</span>
@@ -347,7 +327,7 @@
         <div class="skill-track"><div class="skill-fill" data-w="78"></div></div>
       </div>
 
-      <div class="skill-bar reveal-up" style="--d:0.08s" data-cat="observability">
+      <div class="skill-bar reveal-up" style="--d:0.08s" data-cat="observability" data-level="advanced">
         <div class="skill-meta">
           <span class="skill-name">Log4j &amp; Apache Log Analysis</span>
           <span class="skill-pct">Advanced</span>
@@ -355,7 +335,7 @@
         <div class="skill-track"><div class="skill-fill" data-w="80"></div></div>
       </div>
 
-      <div class="skill-bar reveal-up" style="--d:0.12s" data-cat="observability">
+      <div class="skill-bar reveal-up" style="--d:0.12s" data-cat="observability" data-level="proficient">
         <div class="skill-meta">
           <span class="skill-name">Dynatrace &amp; Distributed Tracing</span>
           <span class="skill-pct">Proficient</span>
@@ -363,7 +343,7 @@
         <div class="skill-track"><div class="skill-fill" data-w="75"></div></div>
       </div>
 
-      <div class="skill-bar reveal-up" style="--d:0.16s" data-cat="observability">
+      <div class="skill-bar reveal-up" style="--d:0.16s" data-cat="observability" data-level="proficient">
         <div class="skill-meta">
           <span class="skill-name">Synthetic Monitoring</span>
           <span class="skill-pct">Proficient</span>
@@ -371,7 +351,7 @@
         <div class="skill-track"><div class="skill-fill" data-w="72"></div></div>
       </div>
 
-      <div class="skill-bar reveal-up" style="--d:0.2s" data-cat="observability">
+      <div class="skill-bar reveal-up" style="--d:0.2s" data-cat="observability" data-level="working">
         <div class="skill-meta">
           <span class="skill-name">ELK Stack · Splunk · Sentry</span>
           <span class="skill-pct">Working</span>
@@ -380,7 +360,7 @@
       </div>
 
 
-      <div class="skill-bar reveal-up" style="--d:0.22s" data-cat="observability">
+      <div class="skill-bar reveal-up" style="--d:0.22s" data-cat="observability" data-level="proficient">
         <div class="skill-meta">
           <span class="skill-name">AI-Assisted RCA (Claude + New Relic · Grafana · Sentry)</span>
           <span class="skill-pct">Proficient</span>
@@ -389,7 +369,7 @@
       </div>
 
       <!-- ── CLOUD & INFRA ── -->
-      <div class="skill-bar reveal-up" style="--d:0.24s" data-cat="cloud">
+      <div class="skill-bar reveal-up" style="--d:0.24s" data-cat="cloud" data-level="advanced">
         <div class="skill-meta">
           <span class="skill-name">WebSphere (WAS) &amp; Apache HTTP Server</span>
           <span class="skill-pct">Advanced</span>
@@ -397,7 +377,7 @@
         <div class="skill-track"><div class="skill-fill" data-w="82"></div></div>
       </div>
 
-      <div class="skill-bar reveal-up" style="--d:0.28s" data-cat="cloud">
+      <div class="skill-bar reveal-up" style="--d:0.28s" data-cat="cloud" data-level="proficient">
         <div class="skill-meta">
           <span class="skill-name">AWS (EC2, ECS, Lambda, API Gateway, EventBridge, S3, IAM, ALB)</span>
           <span class="skill-pct">Proficient</span>
@@ -405,7 +385,7 @@
         <div class="skill-track"><div class="skill-fill" data-w="78"></div></div>
       </div>
 
-      <div class="skill-bar reveal-up" style="--d:0.32s" data-cat="cloud">
+      <div class="skill-bar reveal-up" style="--d:0.32s" data-cat="cloud" data-level="working">
         <div class="skill-meta">
           <span class="skill-name">GCP (Compute, GKE, Cloud Ops)</span>
           <span class="skill-pct">Working</span>
@@ -413,7 +393,7 @@
         <div class="skill-track"><div class="skill-fill" data-w="68"></div></div>
       </div>
 
-      <div class="skill-bar reveal-up" style="--d:0.36s" data-cat="cloud">
+      <div class="skill-bar reveal-up" style="--d:0.36s" data-cat="cloud" data-level="proficient">
         <div class="skill-meta">
           <span class="skill-name">Load Balancers · VM Management · Networking</span>
           <span class="skill-pct">Proficient</span>
@@ -421,7 +401,7 @@
         <div class="skill-track"><div class="skill-fill" data-w="72"></div></div>
       </div>
 
-      <div class="skill-bar reveal-up" style="--d:0.38s" data-cat="cloud">
+      <div class="skill-bar reveal-up" style="--d:0.38s" data-cat="cloud" data-level="proficient">
         <div class="skill-meta">
           <span class="skill-name">Serverless Alerting (Lambda · API Gateway · Slack)</span>
           <span class="skill-pct">Proficient</span>
@@ -430,7 +410,7 @@
       </div>
 
       <!-- ── DEVOPS & CI/CD ── -->
-      <div class="skill-bar reveal-up" style="--d:0.4s" data-cat="devops">
+      <div class="skill-bar reveal-up" style="--d:0.4s" data-cat="devops" data-level="working">
         <div class="skill-meta">
           <span class="skill-name">Docker (containerisation &amp; ops)</span>
           <span class="skill-pct">Working</span>
@@ -438,7 +418,7 @@
         <div class="skill-track"><div class="skill-fill" data-w="68"></div></div>
       </div>
 
-      <div class="skill-bar reveal-up" style="--d:0.44s" data-cat="devops">
+      <div class="skill-bar reveal-up" style="--d:0.44s" data-cat="devops" data-level="working">
         <div class="skill-meta">
           <span class="skill-name">Kubernetes (deployment &amp; ops)</span>
           <span class="skill-pct">Working</span>
@@ -446,7 +426,7 @@
         <div class="skill-track"><div class="skill-fill" data-w="62"></div></div>
       </div>
 
-      <div class="skill-bar reveal-up" style="--d:0.48s" data-cat="devops">
+      <div class="skill-bar reveal-up" style="--d:0.48s" data-cat="devops" data-level="working">
         <div class="skill-meta">
           <span class="skill-name">CI/CD — Harness · Jenkins · GitHub Actions</span>
           <span class="skill-pct">Working</span>
@@ -454,7 +434,7 @@
         <div class="skill-track"><div class="skill-fill" data-w="65"></div></div>
       </div>
 
-      <div class="skill-bar reveal-up" style="--d:0.52s" data-cat="devops">
+      <div class="skill-bar reveal-up" style="--d:0.52s" data-cat="devops" data-level="proficient">
         <div class="skill-meta">
           <span class="skill-name">Git &amp; GitHub</span>
           <span class="skill-pct">Proficient</span>
@@ -463,7 +443,7 @@
       </div>
 
       <!-- ── SCRIPTING & DB ── -->
-      <div class="skill-bar reveal-up" style="--d:0.56s" data-cat="dev">
+      <div class="skill-bar reveal-up" style="--d:0.56s" data-cat="dev" data-level="proficient">
         <div class="skill-meta">
           <span class="skill-name">Python (automation, log parsing, Lambda)</span>
           <span class="skill-pct">Proficient</span>
@@ -471,7 +451,7 @@
         <div class="skill-track"><div class="skill-fill" data-w="76"></div></div>
       </div>
 
-      <div class="skill-bar reveal-up" style="--d:0.6s" data-cat="dev">
+      <div class="skill-bar reveal-up" style="--d:0.6s" data-cat="dev" data-level="proficient">
         <div class="skill-meta">
           <span class="skill-name">Bash / Shell Scripting</span>
           <span class="skill-pct">Proficient</span>
@@ -479,7 +459,7 @@
         <div class="skill-track"><div class="skill-fill" data-w="72"></div></div>
       </div>
 
-      <div class="skill-bar reveal-up" style="--d:0.64s" data-cat="dev">
+      <div class="skill-bar reveal-up" style="--d:0.64s" data-cat="dev" data-level="working">
         <div class="skill-meta">
           <span class="skill-name">MySQL · SQL Server · Oracle (CRUD, backup)</span>
           <span class="skill-pct">Working</span>
@@ -491,7 +471,7 @@
 
     <!-- Honest learning section -->
     <div class="learning-section reveal-up" style="--d:0.7s">
-      <h3 class="learning-title"><i class="fa fa-seedling"></i> Building Next — Currently Learning</h3>
+      <h3 class="learning-title"><i class="fa fa-seedling"></i> Building next — currently learning</h3>
       <div class="learning-items">
         <div class="learn-item"><i class="fa fa-layer-group"></i> Terraform (IaC fundamentals)</div>
         <div class="learn-item"><i class="fa fa-cogs"></i> Ansible (configuration management)</div>
@@ -508,14 +488,14 @@
   <div class="container">
     <div class="section-header">
       <span class="section-tag">03 — Resume</span>
-      <h2 class="section-title">Experience &amp; Credentials</h2>
+      <h2 class="section-title">Experience &amp; credentials</h2>
     </div>
 
     <div class="resume-grid">
 
       <!-- LEFT: Timeline -->
       <div class="resume-col">
-        <h3 class="col-title"><i class="fa fa-briefcase"></i> Professional Experience</h3>
+        <h3 class="col-title"><i class="fa fa-briefcase"></i> Professional experience</h3>
 
         <!-- Kissht — Current -->
         <div class="timeline-item reveal-left" style="--d:0s">
@@ -564,7 +544,7 @@
               <li>Supported Docker &amp; Kubernetes deployments, accelerating release cycles by <strong>25%</strong>.</li>
               <li>Performed heap &amp; thread dump analysis for JVM tuning; administered MySQL and MSSQL databases.</li>
               <li>Hardened security: IAM, patch management, vulnerability remediation at OS/app level.</li>
-              <li>🏆 <strong>Performer of the Month</strong> — January 2025.</li>
+              <li><strong>Performer of the Month</strong> — January 2025.</li>
             </ul>
             <div class="tl-tools">
               <span>Dynatrace</span><span>Log4j</span><span>Apache Logs</span><span>AWS</span>
@@ -593,31 +573,31 @@
       <!-- RIGHT: Achievements + Certs + Summary -->
       <div class="resume-col">
         <div class="rc-group">
-        <h3 class="col-title"><i class="fa fa-trophy"></i> Key Achievements</h3>
+        <h3 class="col-title"><i class="fa fa-trophy"></i> Key achievements</h3>
         <div class="achievements-grid">
           <div class="achieve-card reveal-up" style="--d:0s">
-            <div class="achieve-icon" style="--ac:#6366f1"><i class="fa fa-clock"></i></div>
-            <div><strong>60% Faster Detection</strong><p>MTTD down, quicker resolution · Prometheus · Grafana · New Relic</p></div>
+            <div class="achieve-icon"><i class="fa fa-clock"></i></div>
+            <div><strong>60% faster detection</strong><p>MTTD down, quicker resolution · Prometheus · Grafana · New Relic</p></div>
           </div>
           <div class="achieve-card reveal-up" style="--d:0.08s">
-            <div class="achieve-icon" style="--ac:#10b981"><i class="fa fa-robot"></i></div>
-            <div><strong>70% Effort Saved</strong><p>Python log automation + Sentry optimisation</p></div>
+            <div class="achieve-icon"><i class="fa fa-robot"></i></div>
+            <div><strong>70% effort saved</strong><p>Python log automation + Sentry optimisation</p></div>
           </div>
           <div class="achieve-card reveal-up" style="--d:0.16s">
-            <div class="achieve-icon" style="--ac:#f59e0b"><i class="fa fa-server"></i></div>
-            <div><strong>40% Less Manual Ops</strong><p>Bash/Python scripts @ HCLTech</p></div>
+            <div class="achieve-icon"><i class="fa fa-server"></i></div>
+            <div><strong>40% less manual ops</strong><p>Bash/Python scripts @ HCLTech</p></div>
           </div>
           <div class="achieve-card reveal-up" style="--d:0.24s">
-            <div class="achieve-icon" style="--ac:#ef4444"><i class="fa fa-arrow-down"></i></div>
-            <div><strong>30% Fewer Incidents</strong><p>CI/CD pipeline fix automation</p></div>
+            <div class="achieve-icon"><i class="fa fa-arrow-down"></i></div>
+            <div><strong>30% fewer incidents</strong><p>CI/CD pipeline fix automation</p></div>
           </div>
           <div class="achieve-card reveal-up" style="--d:0.32s">
-            <div class="achieve-icon" style="--ac:#06b6d4"><i class="fa fa-dollar-sign"></i></div>
-            <div><strong>10% Cost Savings</strong><p>Private Cloud resource optimisation</p></div>
+            <div class="achieve-icon"><i class="fa fa-dollar-sign"></i></div>
+            <div><strong>10% cost savings</strong><p>Private Cloud resource optimisation</p></div>
           </div>
           <div class="achieve-card reveal-up" style="--d:0.4s">
-            <div class="achieve-icon" style="--ac:#8b5cf6"><i class="fa fa-star"></i></div>
-            <div><strong>Performer of Month</strong><p>Jan 2025 · HCLTech</p></div>
+            <div class="achieve-icon"><i class="fa fa-star"></i></div>
+            <div><strong>Performer of the month</strong><p>Jan 2025 · HCLTech</p></div>
           </div>
         </div>
         </div>
@@ -625,7 +605,7 @@
         <h3 class="col-title mt-section"><i class="fa fa-certificate"></i> Certifications</h3>
         <div class="cert-grid">
           <div class="cert-card is-static reveal-up" style="--d:0s">
-            <div class="cert-icon" style="background:rgba(255,153,0,.15);color:#FF9900"><i class="fab fa-aws"></i></div>
+            <div class="cert-icon"><i class="fab fa-aws"></i></div>
             <div class="cert-body">
               <h4>AWS Certified SysOps Administrator – Associate</h4>
               <span>2025 · Amazon Web Services</span>
@@ -664,7 +644,7 @@
             <i class="fa fa-external-link-alt cert-link-icon"></i>
           </a>
           <a href="https://catalog-education.oracle.com/ords/certview/sharebadge?id=E271A696DB88DF9C3D95928B41E1532BFAD596A31601503E2C09AC01CF2CCC1A" target="_blank" rel="noopener noreferrer" class="cert-card reveal-up" style="--d:0.35s">
-            <div class="cert-icon" style="background:rgba(245,130,32,.15);color:#F58220"><i class="fas fa-cloud"></i></div>
+            <div class="cert-icon"><i class="fas fa-cloud"></i></div>
             <div class="cert-body">
               <h4>OCI 2024 Foundations Associate</h4>
               <span>Feb 2025 · Oracle</span>
@@ -686,7 +666,7 @@
         </div>
         </div>
         <div class="rc-group">
-        <h3 class="col-title mt-section"><i class="fa fa-user"></i> Professional Summary</h3>
+        <h3 class="col-title mt-section"><i class="fa fa-user"></i> Professional summary</h3>
         <div class="summary-card reveal-up">
           <p>Site Reliability Engineer with 5+ years of experience across production reliability, cloud operations and application performance for enterprise clients, supporting 30,000+ servers at 99.9% uptime. Experienced in Linux, AWS, Kubernetes, Python, Bash and observability platforms including New Relic, Prometheus, Grafana, Dynatrace and Splunk. Background includes enterprise-scale operations, proactive alert design, incident response, automation and service performance analysis. Cut detection time (MTTD) by 60% with proactive alerting and built serverless Slack alerting (AWS Lambda, API Gateway, EventBridge) across 150+ services. Multiple cloud certifications (AWS &amp; GCP). Open to SRE, Cloud Support, DevOps and Product Support Engineer roles.</p>
         </div>
@@ -701,7 +681,7 @@
   <div class="container">
     <div class="section-header">
       <span class="section-tag">04 — Projects</span>
-      <h2 class="section-title">What I've Built</h2>
+      <h2 class="section-title">What I've built</h2>
       <p class="section-sub">Alerting and monitoring automation built on serverless functions and scripting, from New Relic webhooks to Gmail-driven Slack alerts.</p>
     </div>
 
@@ -764,7 +744,7 @@
 
       <div class="project-card reveal-up" style="--d:0.15s">
         <div class="project-header">
-          <div class="project-icon" style="background:rgba(16,185,129,.15);color:#10b981">
+          <div class="project-icon">
             <i class="fa fa-tachometer-alt"></i>
           </div>
           <div class="project-links">
@@ -811,7 +791,7 @@
 
       <div class="project-card reveal-up" style="--d:0s">
         <div class="project-header">
-          <div class="project-icon" style="background:rgba(245,158,11,.15);color:#f59e0b"><i class="fa fa-power-off"></i></div>
+          <div class="project-icon"><i class="fa fa-power-off"></i></div>
           <div class="project-links">
             <a href="https://github.com/niteeshnkp03g/newrelic-zero-throughput-alerting" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="Zero-Throughput Alerting on GitHub">
               <i class="fab fa-github"></i>
@@ -857,7 +837,7 @@
 
       <div class="project-card reveal-up" style="--d:0.15s">
         <div class="project-header">
-          <div class="project-icon" style="background:rgba(6,182,212,.15);color:#06b6d4"><i class="fa fa-envelope-open-text"></i></div>
+          <div class="project-icon"><i class="fa fa-envelope-open-text"></i></div>
           <div class="project-links">
             <a href="https://github.com/niteeshnkp03g/automated-dag-monitoring-slack-alerting" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="Automated DAG Health Notifications on GitHub">
               <i class="fab fa-github"></i>
@@ -902,7 +882,7 @@
 
       <div class="project-card reveal-up" style="--d:0s">
         <div class="project-header">
-          <div class="project-icon" style="background:rgba(244,63,94,.15);color:#f43f5e"><i class="fa fa-chart-line"></i></div>
+          <div class="project-icon"><i class="fa fa-chart-line"></i></div>
           <div class="project-links">
             <a href="https://github.com/niteeshnkp03g/newrelic-services-api-level-error-spike-alerts" target="_blank" rel="noopener noreferrer" title="View on GitHub" aria-label="API Error-Rate Spike Alerts on GitHub">
               <i class="fab fa-github"></i>
@@ -948,7 +928,7 @@
 
     <div class="github-cta reveal-up" style="--d:0.3s">
       <a href="https://github.com/niteeshnkp03g" target="_blank" rel="noopener noreferrer" class="btn-ghost btn-github">
-        <i class="fab fa-github"></i> View All on GitHub
+        <i class="fab fa-github"></i> View all on GitHub
       </a>
     </div>
   </div>
@@ -959,7 +939,7 @@
   <div class="container">
     <div class="section-header">
       <span class="section-tag">05 — Contact</span>
-      <h2 class="section-title">Let's Work Together</h2>
+      <h2 class="section-title">Let's work together</h2>
       <p class="section-sub">Open to SRE · DevOps · Cloud Engineer · Cloud Support Engineer · Product Support Engineer roles.</p>
     </div>
     <div class="contact-grid">
@@ -989,11 +969,11 @@
         <p class="hp" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <div class="form-group">
           <input type="text" id="cName" name="name" placeholder=" " autocomplete="name">
-          <label for="cName">Your Name</label>
+          <label for="cName">Your name</label>
         </div>
         <div class="form-group">
           <input type="email" id="cEmail" name="email" placeholder=" " autocomplete="email">
-          <label for="cEmail">Your Email</label>
+          <label for="cEmail">Your email</label>
         </div>
         <div class="form-group">
           <input type="text" id="cSubject" name="subject" placeholder=" " autocomplete="off">
@@ -1004,7 +984,7 @@
           <label for="cMessage">Message</label>
         </div>
         <button type="submit" class="btn-primary btn-submit" id="submitBtn">
-          <span>Send Message</span><i class="fa fa-paper-plane"></i>
+          <span>Send message</span><i class="fa fa-paper-plane"></i>
         </button>
         <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
       </form>
@@ -1018,6 +998,7 @@
 </footer>
 
 <script src="main.js" defer></script>
+<script type="module" src="hero-figure.js"></script>
 <button id="toTop" class="to-top" aria-label="Back to top" type="button"><i class="fa fa-arrow-up"></i></button>
 </body>
 </html>
