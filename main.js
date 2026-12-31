@@ -161,3 +161,52 @@ if (themeToggle) themeToggle.addEventListener("click", () => {
   applyTheme(next);
   try { localStorage.setItem("theme", next); } catch (e) {}
 });
+
+
+/* ── UX polish: scroll progress, masked titles, staggered grids, magnetic buttons ── */
+(() => {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // scroll progress (goal gradient effect)
+  const bar = document.getElementById("progress");
+  if (bar) {
+    let tick = false;
+    const update = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+      tick = false;
+    };
+    window.addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  }
+
+  // masked reveal on section titles
+  const titles = document.querySelectorAll(".section-title");
+  if (reduce || !("IntersectionObserver" in window)) titles.forEach(t => t.classList.add("in"));
+  else {
+    // observe the header, not the title: a fully clipped element never counts as visible
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.querySelector(".section-title")?.classList.add("in"); io.unobserve(e.target); } }), { threshold: .3 });
+    titles.forEach(t => io.observe(t.parentElement));
+  }
+
+  // staggered entrance: children of a card grid enter 70ms apart
+  document.querySelectorAll(".projects-grid, .values-grid, .achievements-grid, .cert-grid, .hero-stats, .impact-strip").forEach(grid => {
+    [...grid.children].forEach((el, i) => el.style.setProperty("--d", `${i * 70}ms`));
+  });
+
+  // magnetic buttons: pull a few pixels toward the pointer, spring back on leave
+  if (!reduce && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    document.querySelectorAll(".btn-primary, .btn-ghost").forEach(b => {
+      b.addEventListener("pointermove", e => {
+        const r = b.getBoundingClientRect();
+        b.classList.remove("is-settling");
+        b.style.setProperty("--mx", `${((e.clientX - r.left) / r.width - .5) * 10}px`);
+        b.style.setProperty("--my", `${((e.clientY - r.top) / r.height - .5) * 8}px`);
+      });
+      b.addEventListener("pointerleave", () => {
+        b.classList.add("is-settling");
+        b.style.setProperty("--mx", "0px"); b.style.setProperty("--my", "0px");
+      });
+    });
+  }
+})();
