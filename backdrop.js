@@ -1,7 +1,6 @@
-/* 3D backdrop: a perspective floor grid that drifts toward the viewer and a few
-   slowly turning wireframe boxes (servers). Plain canvas, no libraries.
-   Reads the theme each frame, pauses when the tab is hidden, and draws one still
-   frame for visitors who prefer reduced motion. */
+/* Animated backdrop: big soft colour blobs that drift and blend (aurora), plus small
+   dots that float upward like data packets. No lines. Plain canvas, theme-aware,
+   paused when the tab is hidden, one still frame for reduced motion. */
 (() => {
   const canvas = document.getElementById("bg3d");
   if (!canvas) return;
@@ -11,19 +10,20 @@
   let W = 0, H = 0, dpr = 1, px = 0, py = 0, tx = 0, ty = 0;
 
   const PALETTE = {
-    light: { grid: "70,86,120", gridA: .3, warm: "232,160,46", cool: "74,111,214", washW: .24, washC: .18, box: .85 },
-    dark:  { grid: "163,169,184", gridA: .22, warm: "242,178,77", cool: "122,162,247", washW: .14, washC: .14, box: .8 },
+    light: { a: "232,160,46", b: "74,111,214", c: "47,168,154", d: "138,111,214", blob: .26, dot: .55 },
+    dark:  { a: "242,178,77", b: "122,162,247", c: "76,195,138", d: "167,139,250", blob: .2,  dot: .6 },
   };
-
-  const boxes = [
-    { x: -11.2, y: 2.0, z: 12, s: .9, sy: 1.3, a: 0.4, v: .12, tone: "warm" },
-    { x: 11.9, y: 3.0, z: 13, s: 1.0, sy: 1.5, a: 1.2, v: -.09, tone: "cool" },
-    { x: -15.4, y: 4.4, z: 17, s: .9, sy: 1.2, a: 2.1, v: .07, tone: "cool" },
-    { x: 15.4, y: 1.2, z: 11, s: .8, sy: 1.1, a: 0.2, v: -.14, tone: "warm" },
-    { x: 9.1, y: 5.6, z: 18, s: 1.1, sy: 1.0, a: 2.8, v: .08, tone: "warm" },
-    { x: -8.4, y: 5.2, z: 16, s: .8, sy: 1.0, a: 1.6, v: -.11, tone: "cool" },
+  // each blob: colour key, size (fraction of the larger side), drift centre, drift range, speed, phase
+  const blobs = [
+    { k: "a", r: .5,  x: .85, y: .12, ax: .08, ay: .06, s: .11, p: 0 },
+    { k: "b", r: .55, x: .1,  y: .8,  ax: .09, ay: .07, s: .09, p: 2 },
+    { k: "c", r: .42, x: .55, y: .45, ax: .18, ay: .12, s: .07, p: 4 },
+    { k: "d", r: .38, x: .2,  y: .2,  ax: .1,  ay: .1,  s: .08, p: 1 },
   ];
-  const EDGES = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+  const dots = Array.from({ length: 46 }, (_, i) => ({
+    x: Math.random(), y: Math.random(), r: .8 + Math.random() * 1.8,
+    v: .006 + Math.random() * .014, sw: Math.random() * 6.28, k: "abcd"[i % 4],
+  }));
 
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -32,66 +32,32 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
+  let last = 0;
   function frame(now) {
-    const t = reduce ? 0 : now / 1000;
+    const t = reduce ? 3 : now / 1000, dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
     const p = PALETTE[root.dataset.theme === "dark" ? "dark" : "light"];
-    px += (tx - px) * .05; py += (ty - py) * .05;
+    px += (tx - px) * .04; py += (ty - py) * .04;
     ctx.clearRect(0, 0, W, H);
+    const big = Math.max(W, H);
 
-    const f = Math.min(W, H * 1.4) * .9;           // focal length
-    const cx = W * .5 + px * 40, hy = H * .6 + py * 24; // vanishing point
-    const camH = 2.2;                               // camera height above the floor
-
-    // soft colour in the corners so the light theme is not only black and white
-    let g = ctx.createRadialGradient(W * .88, H * .1, 0, W * .88, H * .1, Math.max(W, H) * .55);
-    g.addColorStop(0, `rgba(${p.warm},${p.washW})`); g.addColorStop(1, `rgba(${p.warm},0)`);
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    g = ctx.createRadialGradient(W * .08, H * .85, 0, W * .08, H * .85, Math.max(W, H) * .6);
-    g.addColorStop(0, `rgba(${p.cool},${p.washC})`); g.addColorStop(1, `rgba(${p.cool},0)`);
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-
-    // floor grid: rows slide toward the viewer, columns fan out from the horizon
-    const scroll = (window.scrollY || 0) * .0016;
-    const move = (t * .35 + scroll) % 1;
-    const zNear = 1.4, zFar = 26;
-    for (let i = 0; i < 26; i++) {
-      const z = zNear + ((i + 1 - move) / 26) * (zFar - zNear) * (1 + (i / 26));
-      if (z > zFar || z < zNear) continue;
-      const y = hy + (camH * f) / z;
-      if (y > H) continue;
-      const a = p.gridA * Math.min(1, (y - hy) / (H * .12)) * (1 - z / zFar * .4);
-      ctx.strokeStyle = `rgba(${p.grid},${a})`; ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
-    }
-    for (let j = -16; j <= 16; j++) {
-      const wx = j * 1.6;
-      const x1 = cx + (wx * f) / zFar, y1 = hy + (camH * f) / zFar;
-      const x2 = cx + (wx * f) / zNear, y2 = hy + (camH * f) / zNear;
-      const lg = ctx.createLinearGradient(x1, y1, x2, y2);
-      lg.addColorStop(0, `rgba(${p.grid},0)`); lg.addColorStop(1, `rgba(${p.grid},${p.gridA})`);
-      ctx.strokeStyle = lg; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    ctx.globalCompositeOperation = "source-over";
+    for (const b of blobs) {
+      const bx = (b.x + Math.sin(t * b.s + b.p) * b.ax + px * .02) * W;
+      const by = (b.y + Math.cos(t * b.s * 1.3 + b.p) * b.ay + py * .02) * H;
+      const rad = b.r * big * (1 + Math.sin(t * b.s * 2 + b.p) * .08);
+      const g = ctx.createRadialGradient(bx, by, 0, bx, by, rad);
+      g.addColorStop(0, `rgba(${p[b.k]},${p.blob})`);
+      g.addColorStop(.55, `rgba(${p[b.k]},${p.blob * .35})`);
+      g.addColorStop(1, `rgba(${p[b.k]},0)`);
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     }
 
-    // wireframe boxes, far to near so near ones draw on top
-    const list = boxes.map(b => {
-      const ang = b.a + t * b.v + px * .15;
-      const yy = b.y + Math.sin(t * .5 + b.a * 3) * .25;
-      return { b, ang, yy };
-    }).sort((m, n) => n.b.z - m.b.z);
-    for (const { b, ang, yy } of list) {
-      const c = Math.cos(ang), s = Math.sin(ang);
-      const pts = [];
-      for (let k = 0; k < 8; k++) {
-        const lx = (k & 1 ? 1 : -1) * b.s, ly = (k & 2 ? 1 : -1) * b.sy, lz = (k & 4 ? 1 : -1) * b.s;
-        const X = lx * c - lz * s + b.x, Z = lx * s + lz * c + b.z, Y = ly + yy - camH;
-        const k2 = f / Z;
-        pts.push([cx + X * k2, hy - Y * k2]);
-      }
-      const depth = Math.max(.4, 1 - b.z / 26);
-      ctx.strokeStyle = `rgba(${p[b.tone]},${p.box * depth})`; ctx.lineWidth = 1.25;
-      ctx.beginPath();
-      for (const [i, j] of EDGES) { ctx.moveTo(pts[i][0], pts[i][1]); ctx.lineTo(pts[j][0], pts[j][1]); }
-      ctx.stroke();
+    for (const d of dots) {
+      if (!reduce) { d.y -= d.v * dt * 6; if (d.y < -.02) { d.y = 1.02; d.x = Math.random(); } }
+      const x = (d.x + Math.sin(t * .3 + d.sw) * .012 + px * .01) * W, y = d.y * H;
+      const tw = .55 + .45 * Math.sin(t * 1.4 + d.sw);
+      ctx.fillStyle = `rgba(${p[d.k]},${p.dot * tw})`;
+      ctx.beginPath(); ctx.arc(x, y, d.r, 0, 6.2832); ctx.fill();
     }
     if (!reduce) requestAnimationFrame(frame);
   }

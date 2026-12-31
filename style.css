@@ -32,6 +32,8 @@
   --ease: cubic-bezier(.22, 1, .36, 1);
   --gutter: max(24px, 4vw);
 
+  --tint-a: #e8a02e; --tint-b: #4a6fd6; --tint-c: #2fa89a;
+  --tint-mix: 15%;
   --nav-bg: rgba(246, 247, 249, .9);
   --scroll-thumb: #c3c8d2;
   --err-text: #b3262b;
@@ -60,6 +62,8 @@
   --green: #4cc38a;
   --red:   #e5484d;
 
+  --tint-a: #f2b24d; --tint-b: #7aa2f7; --tint-c: #4cc38a;
+  --tint-mix: 19%;
   --nav-bg: rgba(11, 13, 20, .88);
   --scroll-thumb: #2a3040;
   --err-text: #f07178;
@@ -242,8 +246,8 @@ a:focus-visible, button:focus-visible {
 }
 /* Bento: numbers are the one place tiles of different sizes earn their keep. */
 .hero-stats { display: grid; grid-template-columns: 1.15fr 1fr 1fr; grid-auto-rows: minmax(88px, auto); gap: 12px; }
-.stat-card { display: flex; flex-direction: column; justify-content: flex-end; padding: 16px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); }
-.stat-card:nth-child(2) { grid-column: 1; grid-row: 1 / span 2; padding: 20px; }
+.stat-card { --tint: var(--tint-a); display: flex; flex-direction: column; justify-content: flex-end; padding: 16px; background: linear-gradient(155deg, color-mix(in srgb, var(--tint) var(--tint-mix), var(--card)) 0%, var(--card) 72%); border: 1px solid var(--line); border-radius: var(--r-lg); }
+.stat-card:nth-child(2) { --tint: var(--tint-b); grid-column: 1; grid-row: 1 / span 2; padding: 20px; }
 .stat-card:nth-child(1) { grid-column: 2; grid-row: 1; }
 .stat-card:nth-child(3) { grid-column: 3; grid-row: 1; }
 .stat-card:nth-child(4) { grid-column: 2 / span 2; grid-row: 2; }
@@ -254,9 +258,9 @@ a:focus-visible, button:focus-visible {
 /* ═══════════════════════════════════════════════
    SECTIONS
 ═══════════════════════════════════════════════ */
-.section { padding: 96px 0; }
+.section { padding: 96px 0; background: linear-gradient(180deg, color-mix(in srgb, var(--tint-b) 5%, transparent), transparent 70%); }
 #bg3d { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
-.section-dark { background: color-mix(in srgb, var(--bg-deep) 72%, transparent); }
+.section-dark { background: linear-gradient(180deg, color-mix(in srgb, var(--bg-deep) 78%, transparent), color-mix(in srgb, var(--tint-a) 6%, color-mix(in srgb, var(--bg-deep) 60%, transparent))); }
 .container { width: min(100% - 2 * var(--gutter), 1200px); margin: 0 auto; }
 .section-header { max-width: 44rem; margin-bottom: 48px; }
 .section-tag { display: block; margin-bottom: 12px; font: 400 13px/16px var(--mono); color: var(--text-3); }
@@ -266,8 +270,16 @@ a:focus-visible, button:focus-visible {
 /* Shared surfaces */
 .value-card, .workstyle-card, .summary-card, .timeline-card, .cert-card, .achieve-card,
 .competency-grid, .journey, .learning-section, .project-card {
-  background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg);
+  --tint: var(--tint-b);
+  background: linear-gradient(155deg, color-mix(in srgb, var(--tint) var(--tint-mix), var(--card)) 0%, var(--card) 72%);
+  border: 1px solid var(--line); border-radius: var(--r-lg);
 }
+.value-card:nth-child(3n+1), .timeline-card:nth-child(3n+1), .project-card:nth-child(3n+1), .achieve-card:nth-child(3n+1), .cert-card:nth-child(3n+1) { --tint: var(--tint-a); }
+.value-card:nth-child(3n+2), .timeline-card:nth-child(3n+2), .project-card:nth-child(3n+2), .achieve-card:nth-child(3n+2), .cert-card:nth-child(3n+2) { --tint: var(--tint-b); }
+.value-card:nth-child(3n),   .timeline-card:nth-child(3n),   .project-card:nth-child(3n),   .achieve-card:nth-child(3n),   .cert-card:nth-child(3n)   { --tint: var(--tint-c); }
+.workstyle-card, .journey { --tint: var(--tint-c); }
+.summary-card, .competency-grid { --tint: var(--tint-a); }
+.learning-section { --tint: var(--tint-b); }
 /* Shared icon box */
 .vc-icon, .achieve-icon, .cert-icon, .ci-icon, .project-icon {
   flex: none; width: 32px; height: 32px;
@@ -333,10 +345,10 @@ a:focus-visible, button:focus-visible {
 /* Bento: the lead number gets the tall tile, the rest fill around it. */
 .impact-strip { margin-top: 64px; display: grid; grid-template-columns: 1.2fr 1fr 1fr; grid-auto-rows: minmax(104px, auto); gap: 12px; }
 .section-header + .impact-strip { margin-top: 0; }
-.impact-item { display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; padding: 20px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); }
-.impact-item:nth-child(1) { grid-column: 1; grid-row: 1 / span 2; }
+.impact-item { display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; padding: 20px; --tint: var(--tint-a); background: linear-gradient(155deg, color-mix(in srgb, var(--tint) var(--tint-mix), var(--card)) 0%, var(--card) 72%); border: 1px solid var(--line); border-radius: var(--r-lg); }
+.impact-item:nth-child(1) { --tint: var(--tint-b); grid-column: 1; grid-row: 1 / span 2; }
 .impact-item:nth-child(3) { grid-column: 2; grid-row: 1; }
-.impact-item:nth-child(5) { grid-column: 3; grid-row: 1; }
+.impact-item:nth-child(5) { --tint: var(--tint-c); grid-column: 3; grid-row: 1; }
 .impact-item:nth-child(7) { grid-column: 2 / span 2; grid-row: 2; }
 .impact-num { font-size: 32px; line-height: 1; font-weight: 500; font-variant-numeric: tabular-nums; }
 .impact-item:nth-child(1) .impact-num { font-size: 48px; }
